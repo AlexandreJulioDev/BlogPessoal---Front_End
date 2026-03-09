@@ -14,7 +14,7 @@ function ListaPostagens() {
 
     const [postagens, setPostagens] = useState<Postagem[]>([])
 
-    const { usuario, handleLogout } = useContext(AuthContext)
+    const { usuario, handlelogout } = useContext(AuthContext)
     const token = usuario.token
 
     useEffect(() => {
@@ -22,7 +22,7 @@ function ListaPostagens() {
             alert('Você precisa estar logado!')
             navigate('/')
         }
-    }, [token])
+    }, [token, navigate])
 
     useEffect(() => {
         buscarPostagens()    
@@ -30,30 +30,24 @@ function ListaPostagens() {
 
     async function buscarPostagens() {
         try {
-
             setIsLoading(true)
-
             await buscar('/postagens', setPostagens, {
                 headers: { Authorization: token }
             })
-        } catch (error: any) {
-            if (error.toString().includes('401')) {
-                handleLogout()
+        } catch (error: unknown) {
+            if (error instanceof Error && error.message.includes('401')) {
+                handlelogout()
             }
-        }finally {
+        } finally {
             setIsLoading(false)
         }
     }
 
     return (
         <>
-
             {isLoading && (
                 <div className="flex justify-center w-full my-8">
-                    <SyncLoader
-                        color="#312e81"
-                        size={32}
-                    />
+                    <SyncLoader color="#312e81" size={32} />
                 </div>
             )}
 
@@ -61,22 +55,20 @@ function ListaPostagens() {
                 <div className="container flex flex-col">
 
                     {(!isLoading && postagens.length === 0) && (
-                            <span className="text-3xl text-center my-8">
-                                Nenhuma Postagem foi encontrada!
-                            </span>
+                        <span className="text-3xl text-center my-8">
+                            Nenhuma Postagem foi encontrada!
+                        </span>
                     )}
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 
-                                    lg:grid-cols-3 gap-8">
-                            {
-                                postagens.map((postagem) => (
-                                    <CardPostagem key={postagem.id} postagem={postagem}/>
-                                ))
-                            }
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {postagens.map((postagem) => (
+                            <CardPostagem key={postagem.id} postagem={postagem} />
+                        ))}
                     </div>
                 </div>
             </div>
         </>
     )
 }
+
 export default ListaPostagens;
