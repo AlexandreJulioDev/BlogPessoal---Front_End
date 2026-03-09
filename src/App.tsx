@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Home from './pages/home/Home';
 import Navbar from './components/navbar/Navbar'
@@ -30,6 +31,13 @@ function App() {
     </BrowserRouter>
     </AuthProvider>
     </>
+=======
+import Home from './pages/home/Home';
+
+function App() {
+  return(
+    <Home/>
+>>>>>>> d35cbc69e245644ed59016c4dfc91d21ea871f43
    );
 }
 export default App;
